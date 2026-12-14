@@ -10,14 +10,13 @@ final class ResultWidget: NSObject, NSWindowDelegate {
     private let panel: WidgetPanel
     private let model: CardModel
 
-    static func show(text: String, copied: Bool) {
+    static func show(text: String, copied: Bool, at point: NSPoint? = nil) {
         current?.panel.close()
-        current = ResultWidget(text: text, copied: copied)
+        current = ResultWidget(text: text, copied: copied, cursor: point ?? NSEvent.mouseLocation)
     }
 
-    private init(text: String, copied: Bool) {
+    private init(text: String, copied: Bool, cursor: NSPoint) {
         let size = Metrics.panelSize(for: text)
-        let cursor = NSEvent.mouseLocation
         let screen = NSScreen.screens.first { NSMouseInRect(cursor, $0.frame, false) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? CGRect(origin: .zero, size: CGSize(width: 1440, height: 900))
 

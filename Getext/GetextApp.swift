@@ -34,6 +34,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Synchronous, so a capture queued by a launch URL can't delay registration behind its permission alert.
         MainActor.assumeIsolated { CaptureController.shared.registerHotKey() }
 
+        #if DEBUG
+        // README screenshots: `Getext --demo-image crop.png --demo-at x,y` runs real OCR on an image
+        // and shows the card at a fixed point (AppKit screen coordinates).
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--demo-image"), i + 1 < args.count,
+           let image = ScreenCapture.loadImage(at: URL(fileURLWithPath: args[i + 1])) {
+            var point: NSPoint?
+            if let j = args.firstIndex(of: "--demo-at"), j + 1 < args.count {
+                let xy = args[j + 1].split(separator: ",").compactMap { Double($0) }
+                if xy.count == 2 { point = NSPoint(x: xy[0], y: xy[1]) }
+            }
+            Task { @MainActor in
+                let text = (try? await TextRecognizer.recognize(image)) ?? ""
+                ResultWidget.show(text: text, copied: true, at: point)
+            }
+        }
+        #endif
+
         // `open -a Getext --args --enable-login-item` turns on "Open at login" without opening Settings.
         if CommandLine.arguments.contains("--enable-login-item") {
             do {
