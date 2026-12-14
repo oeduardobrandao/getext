@@ -21,9 +21,18 @@
 
 ## Install
 
-There's no prebuilt download yet, so you build it from source. It takes about a minute.
+### Download
 
-**Requirements:** macOS 14 or later, and [Xcode](https://apps.apple.com/app/xcode/id497799835) 26 or later.
+Requires macOS 14 or later.
+
+1. Download **Getext-1.0.zip** from the [latest release](https://github.com/oeduardobrandao/getext/releases/latest), unzip it, and drag **Getext** into your Applications folder.
+2. Open Getext. Because it isn't notarized by Apple yet, macOS blocks it the first time. Go to System Settings › Privacy & Security, scroll down to the message about Getext, and click **Open Anyway**.
+3. Press **⇧⌘2**. Getext asks for **Screen Recording** access: turn it on in System Settings › Privacy & Security › Screen & System Audio Recording, then quit Getext from its menu-bar icon and open it again.
+4. Optional: turn on **Open at login** in Getext's Settings (menu-bar icon › Settings…).
+
+### Build from source
+
+It takes about a minute. You need macOS 14 or later and [Xcode](https://apps.apple.com/app/xcode/id497799835) 26 or later.
 
 1. Install [XcodeGen](https://github.com/yonaskolb/XcodeGen), which generates the Xcode project:
 
