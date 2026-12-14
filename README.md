@@ -34,3 +34,7 @@ open build/Build/Products/Debug/Getext.app
 ```
 
 To run the tests: `xcodebuild -project Getext.xcodeproj -scheme Getext -derivedDataPath build test`
+
+## License
+
+MIT. See [LICENSE](LICENSE).
