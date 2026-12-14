@@ -1,0 +1,67 @@
+name: Getext
+options:
+  bundleIdPrefix: com.eduardosouza
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 44NSTUX8J9
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  Getext:
+    type: application
+    platform: macOS
+    sources:
+      - Getext
+      - path: Icon/AppIcon.icon
+        type: file
+        buildPhase: resources
+    info:
+      path: Getext/Info.plist
+      properties:
+        CFBundleDisplayName: Getext
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        CFBundleURLTypes:
+          - CFBundleURLName: com.eduardosouza.getext
+            CFBundleURLSchemes: [getext]
+    entitlements:
+      path: Getext/Getext.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eduardosouza.getext
+        PRODUCT_NAME: Getext
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: "Apple Development"
+
+  GetextTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - GetextTests
+      - path: Getext/TextRecognizer.swift
+      - path: Getext/ScreenCapture.swift
+      - path: Getext/WidgetPlacement.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eduardosouza.getext.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Getext:
+    build:
+      targets:
+        Getext: all
+    test:
+      targets:
+        - GetextTests
