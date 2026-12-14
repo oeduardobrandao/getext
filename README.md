@@ -7,6 +7,10 @@
 <p align="center">Grab the text from anything on your screen. Press a shortcut, drag over an area, and the text appears next to your cursor, ready to edit and copy. Recognition runs entirely on your Mac.</p>
 
 <p align="center">
+  <a href="https://github.com/oeduardobrandao/getext/releases/latest"><img src="https://img.shields.io/github/v/release/oeduardobrandao/getext?label=download&color=5b4cf0" alt="Latest release"></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshot.png" width="820" alt="Getext reading a slide from a paused video: the selected bullet points appear as editable text in a small card next to the selection">
 </p>
 
